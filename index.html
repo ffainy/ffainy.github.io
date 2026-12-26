@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ffainy</title>
+  <meta name="description" content="ffainy 的个人主页">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2316202c'/><text x='32' y='45' font-family='system-ui,sans-serif' font-size='38' font-weight='800' text-anchor='middle' fill='%237cc4ff'>f</text></svg>">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f4f7fb;
+      --fg: #16202c;
+      --muted: #5a6b80;
+      --accent: #2f7fe0;
+      --card: rgba(255, 255, 255, .72);
+      --border: rgba(22, 32, 44, .08);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1018;
+        --fg: #e8eef6;
+        --muted: #8b9bb0;
+        --accent: #6cb6ff;
+        --card: rgba(255, 255, 255, .04);
+        --border: rgba(255, 255, 255, .08);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      display: grid;
+      place-items: center;
+      min-height: 100svh;
+      padding: 24px;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: var(--fg);
+      background:
+        radial-gradient(60vmax 60vmax at 10% -10%, color-mix(in oklab, var(--accent) 18%, transparent), transparent 70%),
+        radial-gradient(50vmax 50vmax at 110% 110%, color-mix(in oklab, var(--accent) 12%, transparent), transparent 70%),
+        var(--bg);
+    }
+    main {
+      width: min(560px, 100%);
+      padding: 48px 36px;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      background: var(--card);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 24px 60px -30px rgba(0, 0, 0, .35);
+      text-align: center;
+    }
+    .logo {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 20px;
+      border-radius: 20px;
+      display: grid;
+      place-items: center;
+      font-size: 36px;
+      font-weight: 800;
+      color: #fff;
+      background: linear-gradient(135deg, var(--accent), color-mix(in oklab, var(--accent) 55%, #9d6bff));
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 6vw, 2.6rem);
+      letter-spacing: -.02em;
+    }
+    p {
+      margin: 14px 0 0;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    footer {
+      margin-top: 28px;
+      font-size: .85rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="logo" aria-hidden="true">f</div>
+    <h1>ffainy</h1>
+    <p>主页正在施工中，很快会有新东西放上来。</p>
+    <footer>© <span id="year">2026</span> ffainy</footer>
+  </main>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
